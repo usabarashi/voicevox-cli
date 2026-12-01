@@ -738,17 +738,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "derive-getters"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0122f262bf9c9a367829da84f808d9fb128c10ef283bbe7b0922a77cf07b2747"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 1.0.109",
-]
-
-[[package]]
 name = "derive-new"
 version = "0.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2675,6 +2664,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "sync_wrapper"
+version = "1.0.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0bf256ce5efdfa370213c1dabab5935a12e49f2c58d15e9eac2870d3b4f27263"
+
+[[package]]
 name = "tempfile"
 version = "3.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3041,7 +3036,7 @@ dependencies = [
 [[package]]
 name = "voicevox_core"
 version = "0.0.0"
-source = "git+https://github.com/VOICEVOX/voicevox_core.git?rev=8f4e299c10b181cc5058d32b1a492999b5c2b2c4#8f4e299c10b181cc5058d32b1a492999b5c2b2c4"
+source = "git+https://github.com/VOICEVOX/voicevox_core.git?rev=8b5d850fd8b2bd9f52ccefa882be12ebaf400552#8b5d850fd8b2bd9f52ccefa882be12ebaf400552"
 dependencies = [
  "anyhow",
  "arrayvec",
@@ -3052,7 +3047,6 @@ dependencies = [
  "bytemuck",
  "camino",
  "const_format",
- "derive-getters",
  "derive-new",
  "derive_more",
  "duplicate",
@@ -3060,6 +3054,7 @@ dependencies = [
  "educe",
  "enum-map",
  "fs-err",
+ "futures-core",
  "futures-io",
  "futures-lite",
  "futures-util",
@@ -3079,12 +3074,14 @@ dependencies = [
  "phf",
  "ref-cast",
  "regex",
+ "rustversion",
  "serde",
  "serde_json",
  "serde_with",
  "smallvec",
  "smol_str",
  "strum",
+ "sync_wrapper",
  "tempfile",
  "thiserror 1.0.69",
  "tracing",
@@ -3099,7 +3096,7 @@ dependencies = [
 [[package]]
 name = "voicevox_core_build_features"
 version = "0.0.0"
-source = "git+https://github.com/VOICEVOX/voicevox_core.git?rev=8f4e299c10b181cc5058d32b1a492999b5c2b2c4#8f4e299c10b181cc5058d32b1a492999b5c2b2c4"
+source = "git+https://github.com/VOICEVOX/voicevox_core.git?rev=8b5d850fd8b2bd9f52ccefa882be12ebaf400552#8b5d850fd8b2bd9f52ccefa882be12ebaf400552"
 dependencies = [
  "relative-path",
 ]
@@ -3107,7 +3104,7 @@ dependencies = [
 [[package]]
 name = "voicevox_core_macros"
 version = "0.0.0"
-source = "git+https://github.com/VOICEVOX/voicevox_core.git?rev=8f4e299c10b181cc5058d32b1a492999b5c2b2c4#8f4e299c10b181cc5058d32b1a492999b5c2b2c4"
+source = "git+https://github.com/VOICEVOX/voicevox_core.git?rev=8b5d850fd8b2bd9f52ccefa882be12ebaf400552#8b5d850fd8b2bd9f52ccefa882be12ebaf400552"
 dependencies = [
  "derive-syn-parse",
  "fs-err",

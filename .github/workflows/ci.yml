@@ -238,7 +238,7 @@ jobs:
       # without extra environment variables. The key includes the platform and
       # the resource-provisioning definition.
       - name: Cache VOICEVOX resources
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.local/share/voicevox
           key: voicevox-resources-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('flake.lock', 'scripts/voicevox-setup.sh') }}

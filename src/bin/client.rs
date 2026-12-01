@@ -18,7 +18,6 @@ use voicevox_cli::interface::cli::say::{SaySynthesisRequest, run_say_synthesis};
 use voicevox_cli::interface::cli::voice_help::print_voice_help;
 use voicevox_cli::interface::cli::voice_selector::resolve_voice_input;
 
-// Clap option flags are intentionally represented as booleans.
 #[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Parser)]
 #[command(

@@ -203,8 +203,8 @@ module IPC {
 
   val inFlightHasNoError = reqState == InFlight implies ipcError == NoError
 
-  // Matches the old `ProgressSpec` fairness set, extended with the transport
-  // failures that can resolve an in-flight request.
+  // The fairness set includes the transport failures that can resolve an
+  // in-flight request.
   action respond = any {
     writeFailed,
     receiveValidResponse,

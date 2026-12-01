@@ -243,7 +243,7 @@ fn set_socket_permissions(socket_path: &Path) -> Result<()> {
 /// Stale socket removal is handled by `check_and_prevent_duplicate` before
 /// this function is called. The `bind` call is the atomic safety gate:
 /// if the socket already exists (another daemon bound it), bind fails
-/// with `EADDRINUSE`; the socket bind is atomic in `modeling/quint/Socket.qnt`.
+/// with `EADDRINUSE`; the socket bind is atomic in `modeling/quint/StartupResources.qnt`.
 pub async fn run_daemon(socket_path: PathBuf, foreground: bool) -> Result<()> {
     ensure_socket_parent_dir(&socket_path)?;
 

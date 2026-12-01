@@ -17,7 +17,7 @@
 # Semantics note: `SynthesisRetry.MAX_RETRIES` counts retries (attempts = 1 +
 # MAX_RETRIES), while `Download.MAX_ATTEMPTS` and `StartupResources.MAX_RETRY`
 # bound total attempts. Do not assume a shared meaning; see
-# STATE_TRACEABILITY.md "Cross-spec consistency".
+# `modeling/STATE_TRACEABILITY.md` "Cross-spec consistency".
 spec|Daemon|MAX_RETRY|10
 spec|MCPServer|MAX_ATTEMPTS|10
 spec|System|MAX_CONNECT_ATTEMPTS|10

@@ -29,7 +29,7 @@ pub fn concatenate_wav_segments(segments: &[Vec<u8>]) -> Result<Vec<u8>> {
     }
 
     let pre_data_len = first_header.data_offset - 8; // offset of "data" chunk header
-    let output_size = pre_data_len + 8 + total_data_size; // pre-data + data header + PCM
+    let output_size = pre_data_len + 8 + total_data_size;
 
     let data_size_u32 =
         u32::try_from(total_data_size).context("Combined PCM data exceeds WAV 4 GB limit")?;

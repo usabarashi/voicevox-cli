@@ -245,12 +245,10 @@
         };
 
         checks = {
-          # Code formatting
           formatting = craneLib.cargoFmt {
             inherit src;
           };
 
-          # Shell script syntax validation
           scripts =
             pkgs.runCommand "check-scripts"
               {
@@ -286,10 +284,8 @@
                 touch $out
               '';
 
-          # Build verification
           build = voicevoxCli;
 
-          # Static analysis (reuses cargoArtifacts)
           clippy = craneLib.cargoClippy (
             commonArgs
             // {
@@ -298,7 +294,6 @@
             }
           );
 
-          # Test suite (reuses cargoArtifacts)
           tests = craneLib.cargoTest (
             commonArgs
             // {
@@ -337,7 +332,6 @@
             unset SDKROOT_FOR_BUILD
             unset NIX_APPLE_SDK_VERSION_FOR_BUILD
 
-            # Create project-home directory for CARGO_HOME
             mkdir -p .project-home
             export CARGO_HOME="$PWD/.project-home/.cargo"
 

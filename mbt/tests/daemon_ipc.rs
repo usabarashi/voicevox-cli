@@ -225,7 +225,6 @@ impl Driver for DaemonIpcDriver {
             listSpeakers => self.do_list_speakers()?,
             listModels => self.do_list_models()?,
             disconnect => self.reset(),
-            // Fixed scenario actions.
             scenarioConnect => self.do_connect()?,
             scenarioList => self.do_list_speakers()?,
             scenarioStutter => (),

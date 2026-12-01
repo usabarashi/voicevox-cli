@@ -2,7 +2,7 @@
 //
 // Composes the pieces that are modelled separately elsewhere:
 //   - resource readiness (`StartupResources.qnt` / `Download.qnt`),
-//   - the socket scenario and duplicate prevention (`DaemonStartup.qnt`),
+//   - the socket scenario and duplicate prevention,
 //   - the ordering "prepare resources -> (remove stale socket) -> start -> ready".
 //
 // It proves the cross-layer guarantees that no single per-concern spec can:
@@ -120,14 +120,13 @@ module StartupSafety {
 
   // Narrowed name: this checks the socket *scenario* is startable (absent, or
   // stale-and-removed) and not live. Bind success and the TOCTOU re-probe are
-  // not modelled here (see STATE_TRACEABILITY.md).
+  // not modelled here (see `modeling/STATE_TRACEABILITY.md`).
   val readyRequiresStartableSocket =
     phase == Ready implies socket != LivePresent and (socket == Absent or staleRemoved)
 
   val startedImpliesNoLive = startedByUs implies socket != LivePresent
 
-  // A live daemon's socket is never removed and a second daemon is never
-  // started (subsumes DaemonStartup.qnt, which was retired into this model).
+  // A live daemon's socket is never removed and a second daemon is never started.
   val liveNeverRemoved = socket == LivePresent implies not(staleRemoved)
   val liveNeverStarted = socket == LivePresent implies not(startedByUs)
 

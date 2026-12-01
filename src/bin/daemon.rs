@@ -8,7 +8,6 @@ use voicevox_cli::interface::cli::daemon_invocation::{
     DaemonCliFlags, DaemonControlCommand, DaemonStartMode,
 };
 
-// Clap option flags are intentionally represented as booleans.
 #[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Parser)]
 #[command(

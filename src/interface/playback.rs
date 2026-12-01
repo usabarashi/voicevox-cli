@@ -25,7 +25,7 @@ pub struct PlaybackRequest<'a> {
 /// The real implementation selects rodio (low-latency) or an external player;
 /// the model-based test `mbt/tests/playback.rs` substitutes a scripted fake to
 /// check the dispatch contract (`modeling/quint/Playback.qnt`). The backends
-/// themselves are host-dependent and out of scope (see STATE_TRACEABILITY.md).
+/// themselves are host-dependent and out of scope (see `modeling/STATE_TRACEABILITY.md`).
 #[doc(hidden)]
 #[allow(async_fn_in_trait)]
 pub trait AudioPlayback {

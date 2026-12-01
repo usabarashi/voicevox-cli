@@ -103,8 +103,6 @@ mod tests {
 
     #[test]
     fn models_dir_without_vvm_files_is_reported_missing() {
-        // An existing voicevox data directory that contains no `.vvm` files must
-        // not satisfy the models requirement.
         assert_eq!(missing_resources(true, true, false), vec!["models"]);
     }
 

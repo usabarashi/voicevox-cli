@@ -37,8 +37,6 @@ postcard = { version = "1.1", features = ["alloc"] }
 dirs = "6.0"
 tempfile = "3.27"
 
-# MCP Server dependencies
-
 rodio = { version = "0.23", default-features = false, features = ["playback", "wav"] }
 
 tokio = { version = "1.51", default-features = false, features = [

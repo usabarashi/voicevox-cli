@@ -208,7 +208,6 @@ assert_safe_path() {
     esac
 }
 
-# --- Purge mode ---
 if [ "$MODE" = "purge" ]; then
     # Resolve socket path (mirrors src/infrastructure/paths.rs get_socket_path)
     if [ -n "${VOICEVOX_SOCKET_PATH:-}" ]; then
@@ -331,8 +330,6 @@ if [ "$MODE" = "purge" ]; then
     echo -e "${GREEN}Purge complete. Run 'voicevox-setup' to re-download resources.${NC}"
     exit 0
 fi
-
-# --- Setup mode ---
 
 echo -e "${BLUE}VOICEVOX CLI Setup${NC}"
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"

@@ -130,7 +130,6 @@
                     rm -rf $out/${ort}/{ort-sys,backends,examples,tests}
                     echo '{"files":{}}' > $out/${ort}/.cargo-checksum.json
 
-                    # ort-sys sub-crate
                     cp -r ort-sys $out/${sys}
                     echo '{"files":{}}' > $out/${sys}/.cargo-checksum.json
                   '';
@@ -175,7 +174,6 @@
         # Build only cargo dependencies (shared by build, clippy, tests)
         cargoArtifacts = craneLib.buildDepsOnly commonArgs;
 
-        # Voice models and resources downloader
         voicevoxDownloader = pkgs.fetchurl {
           url = "https://github.com/VOICEVOX/voicevox_core/releases/download/0.17.0/download-osx-arm64";
           hash = "sha256-yvD5OBpt5K3USnDBwbLlSC1VM0gXPREOU7SUCUXUvZs=";
@@ -203,7 +201,6 @@
           platforms = systems;
         };
 
-        # Final package
         voicevoxCli = craneLib.buildPackage (
           commonArgs
           // {
@@ -219,7 +216,6 @@
           }
         );
 
-        # Development utility: reset daemon state
         voicevoxResetWrapper = pkgs.writeShellScriptBin "voicevox-reset" (
           builtins.readFile ./scripts/voicevox-reset.sh
         );
@@ -314,12 +310,10 @@
             rustToolchain.rust-analyzer
             cargo-audit
 
-            # Build tools
             pkg-config
             cmake
             gcc
 
-            # Development utilities
             voicevoxResetWrapper
 
             # Quint specification language + bundled TLC backend for modeling/quint

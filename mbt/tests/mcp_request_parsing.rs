@@ -6,7 +6,7 @@
 //!
 //! This covers the request-routing boundary of the MCP server; line framing,
 //! notifications, and response correlation are separate (see
-//! STATE_TRACEABILITY.md).
+//! `modeling/STATE_TRACEABILITY.md`).
 
 use anyhow::Context;
 use quint_connect::*;

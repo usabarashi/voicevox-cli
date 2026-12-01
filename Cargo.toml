@@ -37,9 +37,7 @@ postcard = { version = "1.1", features = ["alloc"] }
 dirs = "6.0"
 tempfile = "3.27"
 
-# MCP Server dependencies
-
-rodio = { version = "0.22", default-features = false, features = ["playback", "wav"] }
+rodio = { version = "0.23", default-features = false, features = ["playback", "wav"] }
 
 tokio = { version = "1.51", default-features = false, features = [
     "net", "process", "time", "signal", "sync",
@@ -55,7 +53,7 @@ libc = "0.2"
 
 rayon = { version = "1.11", optional = true }
 smallvec = { version = "1.13", features = ["serde"], optional = true }
-compact_str = { version = "0.9", features = ["serde"], optional = true }
+compact_str = { version = "0.10", features = ["serde"], optional = true }
 mimalloc = { version = "0.1", default-features = false, optional = true }
 
 [features]

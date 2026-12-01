@@ -53,7 +53,6 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
-# Function to create ONNX Runtime compatibility symlinks
 create_onnxruntime_symlinks() {
     local lib_dir="$1"
     local symlinks_created=false
@@ -209,7 +208,6 @@ assert_safe_path() {
     esac
 }
 
-# --- Purge mode ---
 if [ "$MODE" = "purge" ]; then
     # Resolve socket path (mirrors src/infrastructure/paths.rs get_socket_path)
     if [ -n "${VOICEVOX_SOCKET_PATH:-}" ]; then
@@ -224,7 +222,6 @@ if [ "$MODE" = "purge" ]; then
         SOCKET_PATH="/tmp/voicevox-daemon.sock"
     fi
 
-    # Resolve config directory
     if [ -n "${XDG_CONFIG_HOME:-}" ]; then
         CONFIG_DIR="$XDG_CONFIG_HOME/voicevox"
     elif [ -n "${HOME:-}" ]; then
@@ -239,7 +236,6 @@ if [ "$MODE" = "purge" ]; then
 
     TARGETS=()
 
-    # Daemon processes
     PIDS=$(pgrep -u "$(id -u)" -f voicevox-daemon 2>/dev/null || true)
     if [ -n "$PIDS" ]; then
         echo -e "${YELLOW}[daemon]${NC}  Processes: $PIDS"
@@ -248,7 +244,6 @@ if [ "$MODE" = "purge" ]; then
         echo -e "${GREEN}[daemon]${NC}  No running processes"
     fi
 
-    # Socket file
     if [ -e "$SOCKET_PATH" ]; then
         echo -e "${YELLOW}[socket]${NC}  $SOCKET_PATH"
         TARGETS+=("socket")
@@ -256,7 +251,6 @@ if [ "$MODE" = "purge" ]; then
         echo -e "${GREEN}[socket]${NC}  Not found"
     fi
 
-    # Data directory (ONNX Runtime, dict, models)
     if [ -d "$DATA_DIR" ]; then
         SIZE=$(du -sh "$DATA_DIR" 2>/dev/null | cut -f1)
         echo -e "${YELLOW}[data]${NC}    $DATA_DIR ($SIZE)"
@@ -271,7 +265,6 @@ if [ "$MODE" = "purge" ]; then
         echo -e "${GREEN}[data]${NC}    $DATA_DIR not found"
     fi
 
-    # Config directory
     if [ -n "$CONFIG_DIR" ] && [ -d "$CONFIG_DIR" ]; then
         echo -e "${YELLOW}[config]${NC}  $CONFIG_DIR"
         TARGETS+=("config")
@@ -338,8 +331,6 @@ if [ "$MODE" = "purge" ]; then
     exit 0
 fi
 
-# --- Setup mode ---
-
 echo -e "${BLUE}VOICEVOX CLI Setup${NC}"
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo ""
@@ -358,11 +349,9 @@ fi
 # Records the downloader version that last installed the resources.
 RESOURCE_VERSION_FILE="$DATA_DIR/.resources-version"
 
-# Check what's already installed
 MISSING_RESOURCES=()
 RESOURCES_STALE=false
 
-# Check ONNX Runtime
 ONNX_FOUND=false
 if [ -n "${ORT_DYLIB_PATH:-}" ] && [ -f "$ORT_DYLIB_PATH" ]; then
     echo -e "${GREEN}[OK]${NC} ONNX Runtime: Found at $ORT_DYLIB_PATH"
@@ -371,7 +360,6 @@ elif [ -f "$DATA_DIR/lib/libonnxruntime.dylib" ] || [ -f "$DATA_DIR/lib/libonnxr
     echo -e "${GREEN}[OK]${NC} ONNX Runtime: Already installed"
     ONNX_FOUND=true
 elif [ -d "$DATA_DIR/onnxruntime/lib" ]; then
-    # Check for VOICEVOX ONNX Runtime files
     if find "$DATA_DIR/onnxruntime/lib" -name "libvoicevox_onnxruntime.*.dylib" -o -name "libvoicevox_onnxruntime.*.so" -o -name "libonnxruntime.*" 2>/dev/null | grep -q .; then
         echo -e "${GREEN}[OK]${NC} ONNX Runtime: Already installed"
         ONNX_FOUND=true
@@ -383,7 +371,6 @@ if [ "$ONNX_FOUND" = false ]; then
     MISSING_RESOURCES+=("onnxruntime")
 fi
 
-# Check OpenJTalk dictionary
 DICT_FOUND=false
 if [ -n "${VOICEVOX_OPENJTALK_DICT:-}" ] && [ -d "$VOICEVOX_OPENJTALK_DICT" ]; then
     echo -e "${GREEN}[OK]${NC} OpenJTalk Dictionary: Found at $VOICEVOX_OPENJTALK_DICT"
@@ -392,7 +379,6 @@ elif [ -d "$DATA_DIR/openjtalk_dict" ]; then
     echo -e "${GREEN}[OK]${NC} OpenJTalk Dictionary: Already installed"
     DICT_FOUND=true
 elif [ -d "$DATA_DIR/dict" ]; then
-    # Check for VOICEVOX dictionary files
     if find "$DATA_DIR/dict" -name "open_jtalk_dic_*" -type d 2>/dev/null | grep -q .; then
         echo -e "${GREEN}[OK]${NC} OpenJTalk Dictionary: Already installed"
         DICT_FOUND=true
@@ -404,7 +390,6 @@ if [ "$DICT_FOUND" = false ]; then
     MISSING_RESOURCES+=("dict")
 fi
 
-# Check voice models
 MODEL_COUNT=0
 if [ -d "$DATA_DIR/models/vvms" ]; then
     MODEL_COUNT=$(find "$DATA_DIR/models/vvms" -name "*.vvm" 2>/dev/null | wc -l)
@@ -448,12 +433,10 @@ fi
 
 echo ""
 
-# Check if everything is already installed
 if [ ${#MISSING_RESOURCES[@]} -eq 0 ]; then
     echo -e "${GREEN}All resources are already installed!${NC}"
     echo ""
     
-    # Even if everything is installed, check and create compatibility symlinks if needed
     create_onnxruntime_symlinks "$DATA_DIR/onnxruntime/lib"
     
     echo "Installation directory: $DATA_DIR"
@@ -470,7 +453,6 @@ if [ -z "$DOWNLOADER" ]; then
     exit 1
 fi
 
-# Show what needs to be downloaded
 if [ "$RESOURCES_STALE" = true ]; then
     echo -e "${YELLOW}Resources will be refreshed because the installed version differs from the bundled one.${NC}"
     echo ""
@@ -494,7 +476,6 @@ echo ""
 echo -e "${BLUE}Target directory: $DATA_DIR${NC}"
 echo ""
 
-# Prompt for confirmation
 read -p "Would you like to download these resources now? [Y/n]: " -n 1 -r
 echo ""
 
@@ -505,12 +486,10 @@ if [[ ! $REPLY =~ ^[Yy]$ ]] && [[ ! -z "$REPLY" ]]; then
     exit 1
 fi
 
-# Create data directory
 echo ""
 echo -e "${BLUE}Creating directories...${NC}"
 mkdir -p "$DATA_DIR"
 
-# Build the --only arguments array
 ONLY_ARGS=()
 for resource in "${MISSING_RESOURCES[@]}"; do
     ONLY_ARGS+=(--only "$resource")
@@ -570,25 +549,20 @@ if "$DOWNLOADER" "${ONLY_ARGS[@]}" --output "$STAGING_DIR"; then
         printf '%s\n' "$DOWNLOADER_VERSION" > "$RESOURCE_VERSION_FILE"
     fi
 
-    # Create symlink for ONNX Runtime compatibility if needed
     if [[ " ${MISSING_RESOURCES[@]} " =~ " onnxruntime " ]]; then
         create_onnxruntime_symlinks "$DATA_DIR/onnxruntime/lib"
     fi
     
-    # Set up environment variable hints
     echo "Installation complete!"
     echo ""
     echo "Resources installed to: $DATA_DIR"
     echo ""
-    
-    # No environment variables needed - compatibility symlinks handle everything
     
     echo "You can now use:"
     echo "  voicevox-say \"こんにちは\"     # Text-to-speech"
     echo "  voicevox-daemon --start       # Start daemon"
     echo ""
     
-    # Clean up any temporary files
     echo -e "${BLUE}Cleaning up temporary files...${NC}"
     find "$DATA_DIR" -name "*.tar.gz" -o -name "*.zip" -o -name "*.tgz" 2>/dev/null | while read -r file; do
         rm -f "$file" && echo "  Removed: $(basename "$file")"

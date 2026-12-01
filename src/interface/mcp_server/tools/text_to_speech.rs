@@ -468,8 +468,6 @@ mod tests {
         assert!(text.contains("ESC pressed"));
     }
 
-    // ---- Retry-loop orchestration tests ---------------------------------
-
     fn retryable_error() -> anyhow::Error {
         daemon_response_error("ctx", DaemonErrorCode::SynthesisFailed, "temporary failure")
     }

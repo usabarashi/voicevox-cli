@@ -203,8 +203,6 @@ fn playback_launch_failed() -> impl Driver {
     PlaybackDriver::default()
 }
 
-// ---- Dispatch cases (plain tests) ------------------------------------------
-//
 // The Quint scenarios above only exercise `play: true` with no file and no
 // cancellation, so they would pass even if `emit_and_play_with_backend` called
 // the backend unconditionally. These tests pin the dispatch decisions.

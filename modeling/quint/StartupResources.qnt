@@ -213,9 +213,8 @@ module StartupResources {
     daemonState' = daemonState,
   }
 
-  // The socket file is removed when the daemon is not running (recovered from
-  // the retired `Socket.qnt`). Guarding on a non-ready daemon keeps
-  // `daemonReadyRequiresSocket` true.
+  // The socket file is removed when the daemon is not running. Guarding on a
+  // non-ready daemon keeps `daemonReadyRequiresSocket` true.
   action socketDrop = all {
     daemonState == Down or daemonState == DaemonFailed,
     socketState == SocketReady,

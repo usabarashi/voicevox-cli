@@ -230,7 +230,6 @@ impl Driver for DaemonSynthesizeDriver {
             listSpeakers => self.do_list_speakers()?,
             synthesize => self.do_synthesize()?,
             disconnect => self.reset(),
-            // Fixed scenario actions.
             scenarioConnect => self.do_connect()?,
             scenarioList => self.do_list_speakers()?,
             scenarioSynthesize => self.do_synthesize()?,

@@ -74,7 +74,6 @@ impl ModelRuntime for FakeCore {
     }
 
     fn synthesize(&self, _text: &str, _style_id: u32, _rate: f32) -> AnyResult<Vec<u8>> {
-        // Order check: production must load before synthesizing.
         assert!(
             self.state.loaded.load(Ordering::SeqCst),
             "synthesize called before the model was loaded"

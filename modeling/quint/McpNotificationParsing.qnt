@@ -10,7 +10,7 @@
 //     -> Unknown.
 //
 // Line framing and response correlation stay in `server/stdio.rs` (see
-// STATE_TRACEABILITY.md for the coverage boundary).
+// `modeling/STATE_TRACEABILITY.md` for the coverage boundary).
 
 module McpNotificationParsing {
   type Outcome = Initialized | Cancelled | Unknown

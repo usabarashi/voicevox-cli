@@ -93,10 +93,6 @@ module ModelLifecycle {
   val loadedImpliesPhase =
     loaded implies (phase == Loaded or phase == Synthesizing or phase == Unloading)
 
-  // NOTE: a separate `noLeakedModel` invariant was removed because it was
-  // implied by `loadedImpliesPhase`; the actual leak guarantee is the temporal
-  // `eventuallyUnloaded` below.
-
   action advance = any {
     loadOk,
     loadFail,
@@ -109,6 +105,8 @@ module ModelLifecycle {
 
   val vars = (phase, loaded)
 
+  // The leak guarantee is temporal, not a state invariant: `loadedImpliesPhase`
+  // already ties `loaded` to the phase, so only the eventual unload needs proof.
   temporal eventuallyUnloaded =
     weakFair(advance, vars) implies
       always(loaded implies eventually(not(loaded)))

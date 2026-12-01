@@ -11,7 +11,7 @@
 //
 // Line framing (256 KiB limit), notifications/cancellation, and response
 // correlation are handled by `server/stdio.rs` and are outside this model (see
-// STATE_TRACEABILITY.md for the coverage boundary).
+// `modeling/STATE_TRACEABILITY.md` for the coverage boundary).
 
 module McpRequestParsing {
   type Outcome = Initialize | ToolsList | ToolsCall | Invalid | Unknown

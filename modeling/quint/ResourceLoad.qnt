@@ -7,9 +7,7 @@
 //     `infrastructure/openjtalk.rs`).
 //
 // Retries belong to the installer (`Download.qnt` / `StartupResources.qnt`), not
-// to the load step. This consolidates the two previously identical specs
-// (`ONNXRuntime.qnt` / `Dictionary.qnt`), which were merged because their state
-// machines and properties were duplicates.
+// to the load step.
 //
 // Properties: the load reaches a terminal state (`loadTerminates`), and once
 // ready the resource is never unloaded (`loadedStaysReady`).

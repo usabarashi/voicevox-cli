@@ -8,6 +8,7 @@ use tokio::net::{UnixListener, UnixStream};
 use tokio::signal;
 use tokio::sync::{OwnedSemaphorePermit, Semaphore};
 use tokio::time::timeout;
+use tokio_util::bytes::Bytes;
 use tokio_util::codec::{FramedRead, FramedWrite, LengthDelimitedCodec};
 
 use crate::infrastructure::daemon::state::DaemonState;
@@ -150,7 +151,7 @@ async fn handle_client_with_limit(
             break;
         };
 
-        if let Err(error) = framed_write.send(response_data.into()).await {
+        if let Err(error) = framed_write.send(Bytes::from(response_data)).await {
             log_client_error("Client stream write error", &error);
             break;
         }

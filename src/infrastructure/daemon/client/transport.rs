@@ -5,6 +5,7 @@ use std::path::Path;
 use std::time::Duration;
 use tokio::net::UnixStream;
 use tokio::time::timeout;
+use tokio_util::bytes::Bytes;
 use tokio_util::codec::{Framed, LengthDelimitedCodec};
 
 use super::policy::DaemonConnectRetryPolicy;
@@ -184,7 +185,7 @@ pub(crate) async fn send_request_and_receive_response(
 ) -> Result<OwnedResponse> {
     let request_data = encode_request_frame(request)?;
     let mut framed = Framed::new(stream, daemon_response_codec());
-    framed.send(request_data.into()).await?;
+    framed.send(Bytes::from(request_data)).await?;
     let response_data = timeout(DAEMON_RESPONSE_TIMEOUT, framed.next())
         .await
         .map_err(|_| anyhow!("Daemon response timeout"))?

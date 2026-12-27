@@ -256,6 +256,7 @@
                   bash
                   gnused
                   gnugrep
+                  gawk
                 ];
                 src = ./.;
               }

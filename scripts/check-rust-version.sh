@@ -31,14 +31,31 @@ check_rust_version() {
 check_rust_version Cargo.toml
 check_rust_version mbt/Cargo.toml
 
-if ! grep -q 'rust-toolchain.toml' flake.nix; then
+if ! grep -Fq 'readFile ./rust-toolchain.toml' flake.nix; then
   echo "flake.nix must read rust-toolchain.toml so Nix builds use the same Rust channel" >&2
   fail=1
 fi
-
-if ! grep -q "rust-toolchain.toml" .github/workflows/ci.yml; then
-  echo ".github/workflows/ci.yml must run Build & Test when rust-toolchain.toml changes" >&2
+if ! grep -Fq 'toolchainOf' flake.nix; then
+  echo "flake.nix must select the Nix toolchain with fenix.toolchainOf from rust-toolchain.toml" >&2
   fail=1
+fi
+
+build_section="$(awk '
+  $0 ~ /^            build:/ { in_build=1; next }
+  in_build && $0 ~ /^            [a-z]/ { exit }
+  in_build { print }
+' .github/workflows/ci.yml)"
+
+if [ -z "${build_section}" ]; then
+  echo ".github/workflows/ci.yml is missing the build path filter" >&2
+  fail=1
+else
+  for path in rust-toolchain.toml mbt/Cargo.toml scripts/check-rust-version.sh; do
+    if ! grep -Fq -- "- '${path}'" <<<"${build_section}"; then
+      echo "build filter is missing ${path}" >&2
+      fail=1
+    fi
+  done
 fi
 
 if [ "${fail}" -ne 0 ]; then

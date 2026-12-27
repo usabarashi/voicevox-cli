@@ -43,9 +43,11 @@ jobs:
               - 'src/**'
               - 'Cargo.toml'
               - 'Cargo.lock'
+              - 'mbt/Cargo.toml'
               - 'flake.nix'
               - 'flake.lock'
               - 'rust-toolchain.toml'
+              - 'scripts/check-rust-version.sh'
               - '.github/workflows/ci.yml'
             modeling:
               - 'modeling/**'

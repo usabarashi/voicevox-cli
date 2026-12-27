@@ -43,8 +43,11 @@ jobs:
               - 'src/**'
               - 'Cargo.toml'
               - 'Cargo.lock'
+              - 'mbt/Cargo.toml'
               - 'flake.nix'
               - 'flake.lock'
+              - 'rust-toolchain.toml'
+              - 'scripts/check-rust-version.sh'
               - '.github/workflows/ci.yml'
             modeling:
               - 'modeling/**'
@@ -53,6 +56,7 @@ jobs:
               - 'src/**'
               - 'flake.nix'
               - 'flake.lock'
+              - 'rust-toolchain.toml'
               - '.github/workflows/ci.yml'
             mbt:
               # The MBT tests connect the Quint specs to production code, so a
@@ -64,6 +68,7 @@ jobs:
               - 'Cargo.lock'
               - 'flake.nix'
               - 'flake.lock'
+              - 'rust-toolchain.toml'
               - 'scripts/voicevox-setup.sh'
               - '.github/workflows/ci.yml'
 

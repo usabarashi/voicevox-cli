@@ -33,6 +33,8 @@ require_build_path() {
     case "${trimmed}" in
       ''|\#*) continue ;;
     esac
+    trimmed="${trimmed%%#*}"
+    trimmed="${trimmed%"${trimmed##*[![:space:]]}"}"
     if [ "${trimmed}" = "- '${path}'" ]; then
       found=1
       break
@@ -49,6 +51,7 @@ require_build_path 'tests/**'
 require_build_path 'scripts/**'
 require_build_path 'Cargo.toml'
 require_build_path 'Cargo.lock'
+require_build_path 'mbt/Cargo.toml'
 require_build_path 'flake.nix'
 require_build_path 'flake.lock'
 require_build_path 'rust-toolchain.toml'

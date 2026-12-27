@@ -26,8 +26,20 @@ fi
 fail=0
 require_build_path() {
   local path="$1"
-  if ! grep -Fq -- "- '${path}'" <<<"${build_section}"; then
-    echo "build filter is missing ${path}" >&2
+  local line trimmed
+  local found=0
+  while IFS= read -r line; do
+    trimmed="${line#"${line%%[![:space:]]*}"}"
+    case "${trimmed}" in
+      ''|\#*) continue ;;
+    esac
+    if [ "${trimmed}" = "- '${path}'" ]; then
+      found=1
+      break
+    fi
+  done <<<"${build_section}"
+  if [ "${found}" -ne 1 ]; then
+    echo "build filter is missing active entry ${path}" >&2
     fail=1
   fi
 }

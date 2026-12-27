@@ -75,8 +75,12 @@
         lib = pkgs.lib;
         cargoToml = builtins.fromTOML (builtins.readFile ./Cargo.toml);
         version = cargoToml.package.version;
+        rustChannel = (builtins.fromTOML (builtins.readFile ./rust-toolchain.toml)).toolchain.channel;
 
-        rustToolchain = fenix.packages.${system}.stable;
+        rustToolchain = fenix.packages.${system}.toolchainOf {
+          channel = rustChannel;
+          sha256 = "sha256-W3A3rtdDaQW5yOvFr5JVTfngRUCKKUqPCPIW/3aH0nM=";
+        };
 
         buildToolchain = fenix.packages.${system}.combine [
           rustToolchain.rustc
@@ -244,6 +248,22 @@
           formatting = craneLib.cargoFmt {
             inherit src;
           };
+
+          rust-version =
+            pkgs.runCommand "check-rust-version"
+              {
+                nativeBuildInputs = with pkgs; [
+                  bash
+                  gnused
+                  gnugrep
+                ];
+                src = ./.;
+              }
+              ''
+                cd $src
+                bash scripts/check-rust-version.sh
+                touch $out
+              '';
 
           scripts =
             pkgs.runCommand "check-scripts"

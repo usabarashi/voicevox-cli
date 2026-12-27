@@ -149,7 +149,7 @@ pub async fn synthesize_bytes_via_daemon_cancellable(
     }
 }
 
-fn try_take_cancellation(cancel_rx: &mut oneshot::Receiver<String>) -> Option<String> {
+pub(crate) fn try_take_cancellation(cancel_rx: &mut oneshot::Receiver<String>) -> Option<String> {
     match cancel_rx.try_recv() {
         Ok(reason) => Some(reason),
         Err(oneshot::error::TryRecvError::Closed) => Some(String::new()),

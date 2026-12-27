@@ -23,6 +23,12 @@ pub use server::run_daemon;
 pub use start_process::{StartDaemonOutcome, find_daemon_binary, start_daemon_detached};
 pub use state::DaemonState;
 
+#[must_use]
+pub(crate) fn current_uid() -> u32 {
+    // SAFETY: `getuid` is thread-safe and has no preconditions.
+    unsafe { libc::getuid() }
+}
+
 #[derive(Error, Debug)]
 pub enum DaemonError {
     #[error("Daemon is already running (PID: {pid})")]

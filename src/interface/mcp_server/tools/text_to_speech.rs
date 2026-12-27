@@ -21,7 +21,7 @@ use crate::interface::mcp_server::daemon_error::{
 use crate::interface::playback::{PlaybackOutcome, PlaybackRequest, emit_and_play};
 use crate::interface::synthesis::flow::{
     DaemonSynthesisBytesRequest, NoopAppOutput, SynthesisFlowOutcome,
-    synthesize_bytes_via_daemon_cancellable,
+    synthesize_bytes_via_daemon_cancellable, try_take_cancellation,
 };
 use crate::interface::synthesis::mode::{SynthesisMode, select_synthesis_mode_with_config};
 
@@ -391,14 +391,6 @@ fn cancellation_message(reason: &str) -> String {
 
 fn cancellation_result(reason: String) -> ToolCallResult {
     text_result(cancellation_message(&reason), true)
-}
-
-fn try_take_cancellation(cancel_rx: &mut oneshot::Receiver<String>) -> Option<String> {
-    match cancel_rx.try_recv() {
-        Ok(reason) => Some(reason),
-        Err(oneshot::error::TryRecvError::Closed) => Some(String::new()),
-        Err(oneshot::error::TryRecvError::Empty) => None,
-    }
 }
 
 #[allow(clippy::future_not_send)]

@@ -41,6 +41,8 @@ jobs:
           filters: |
             build:
               - 'src/**'
+              - 'tests/**'
+              - 'scripts/**'
               - 'Cargo.toml'
               - 'Cargo.lock'
               - 'mbt/Cargo.toml'
@@ -48,6 +50,7 @@ jobs:
               - 'flake.lock'
               - 'rust-toolchain.toml'
               - 'scripts/check-rust-version.sh'
+              - 'VOICEVOX.md'
               - '.github/workflows/ci.yml'
             modeling:
               - 'modeling/**'

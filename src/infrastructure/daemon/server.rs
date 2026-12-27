@@ -11,6 +11,7 @@ use tokio::time::timeout;
 use tokio_util::bytes::Bytes;
 use tokio_util::codec::{FramedRead, FramedWrite, LengthDelimitedCodec};
 
+use crate::infrastructure::daemon::current_uid;
 use crate::infrastructure::daemon::state::DaemonState;
 use crate::infrastructure::ipc::{
     DaemonRequest, MAX_DAEMON_REQUEST_FRAME_BYTES, MAX_DAEMON_RESPONSE_FRAME_BYTES, OwnedResponse,
@@ -220,11 +221,6 @@ fn validate_socket_parent_dir(parent_dir: &Path) -> Result<()> {
     }
 
     Ok(())
-}
-
-fn current_uid() -> u32 {
-    // SAFETY: `getuid` has no preconditions.
-    unsafe { libc::getuid() }
 }
 
 fn set_socket_permissions(socket_path: &Path) -> Result<()> {

@@ -9,6 +9,7 @@ use tokio_util::bytes::Bytes;
 use tokio_util::codec::{Framed, LengthDelimitedCodec};
 
 use super::policy::DaemonConnectRetryPolicy;
+use crate::infrastructure::daemon::current_uid;
 use crate::infrastructure::ipc::{
     MAX_DAEMON_REQUEST_FRAME_BYTES, MAX_DAEMON_RESPONSE_FRAME_BYTES, OwnedRequest, OwnedResponse,
 };
@@ -22,11 +23,6 @@ fn encode_request_frame(request: &OwnedRequest) -> Result<Vec<u8>> {
 
 fn decode_response_frame(frame: &[u8]) -> Result<OwnedResponse> {
     postcard::from_bytes(frame).map_err(|e| anyhow!("Failed to deserialize response: {e}"))
-}
-
-fn current_uid() -> u32 {
-    // SAFETY: `getuid` has no preconditions.
-    unsafe { libc::getuid() }
 }
 
 fn validate_socket_path(socket_path: &Path) -> Result<()> {

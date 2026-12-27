@@ -1,4 +1,4 @@
-use crate::infrastructure::daemon::{DaemonError, DaemonResult};
+use crate::infrastructure::daemon::{DaemonError, DaemonResult, current_uid};
 use anyhow::Result;
 use std::fs;
 use std::io;
@@ -12,13 +12,7 @@ fn pgrep_command_path() -> &'static str {
 }
 
 fn current_uid_string() -> String {
-    // SAFETY: `getuid` is thread-safe and has no preconditions.
-    unsafe { libc::getuid() }.to_string()
-}
-
-fn current_uid() -> u32 {
-    // SAFETY: `getuid` is thread-safe and has no preconditions.
-    unsafe { libc::getuid() }
+    current_uid().to_string()
 }
 
 fn parse_other_pids(stdout: &[u8]) -> Vec<u32> {

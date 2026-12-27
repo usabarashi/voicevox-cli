@@ -249,6 +249,21 @@
             inherit src;
           };
 
+          unique-helpers =
+            pkgs.runCommand "check-unique-helpers"
+              {
+                nativeBuildInputs = with pkgs; [
+                  bash
+                  gnugrep
+                ];
+                src = ./.;
+              }
+              ''
+                cd $src
+                bash scripts/check-unique-helpers.sh
+                touch $out
+              '';
+
           ci-path-filters =
             pkgs.runCommand "check-ci-path-filters"
               {

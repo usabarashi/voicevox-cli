@@ -249,6 +249,23 @@
             inherit src;
           };
 
+          ci-path-filters =
+            pkgs.runCommand "check-ci-path-filters"
+              {
+                nativeBuildInputs = with pkgs; [
+                  bash
+                  gnugrep
+                  gawk
+                  gnused
+                ];
+                src = ./.;
+              }
+              ''
+                cd $src
+                bash scripts/check-ci-path-filters.sh
+                touch $out
+              '';
+
           rust-version =
             pkgs.runCommand "check-rust-version"
               {

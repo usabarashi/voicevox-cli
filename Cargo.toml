@@ -54,7 +54,7 @@ libc = "0.2"
 rayon = { version = "1.11", optional = true }
 smallvec = { version = "1.13", features = ["serde"], optional = true }
 compact_str = { version = "0.10", features = ["serde"], optional = true }
-mimalloc = { version = "0.1", default-features = false, optional = true }
+mimalloc = { version = "3.0", default-features = false, optional = true }
 
 [features]
 default = []

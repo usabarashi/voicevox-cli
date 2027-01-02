@@ -47,7 +47,7 @@ tokio = { version = "1.51", default-features = false, features = [
 tokio-util = { version = "0.7", default-features = false, features = ["codec"] }
 futures-util = { version = "0.3", features = ["sink"] }
 
-voicevox_core = { git = "https://github.com/VOICEVOX/voicevox_core.git", rev = "8b5d850fd8b2bd9f52ccefa882be12ebaf400552", features = ["load-onnxruntime"], default-features = false }
+voicevox_core = { git = "https://github.com/VOICEVOX/voicevox_core.git", rev = "26c1e33ce216c78c370348f37d55e97b783004e2", features = ["load-onnxruntime"], default-features = false }
 
 libc = "0.2"
 
